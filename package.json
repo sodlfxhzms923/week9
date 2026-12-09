@@ -1,0 +1,21 @@
+{
+  "name": "@sodlfxhzms923/week-9",
+  "version": "1.0.0",
+  "description": "GitHub Packages and Docker project",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sodlfxhzms923/week-9.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "dependencies": {
+    "express": "5.1.0"
+  },
+  "license": "MIT"
+}
