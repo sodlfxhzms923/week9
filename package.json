@@ -1,6 +1,6 @@
 {
   "name": "@sodlfxhzms923/week-9",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "GitHub Packages and Docker project",
   "main": "index.js",
   "scripts": {
