@@ -1,0 +1,10 @@
+node_modules
+.git
+.github
+.gitignore
+.npmrc
+.env
+coverage
+test
+npm-debug.log
+README.md
