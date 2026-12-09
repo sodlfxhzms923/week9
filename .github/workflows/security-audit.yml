@@ -1,0 +1,63 @@
+name: npm Security Audit
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Run npm audit
+        run: npm audit --audit-level=high --json > audit-report.json
+
+      - name: Generate security summary
+        if: always()
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+          let summary = '## npm Security Audit Report\n\n';
+
+          try {
+            const report = JSON.parse(
+              fs.readFileSync('audit-report.json', 'utf8')
+            );
+            const v = report.metadata.vulnerabilities;
+
+            summary += '| Severity | Count |\n';
+            summary += '|---|---:|\n';
+            for (const level of ['info', 'low', 'moderate', 'high', 'critical', 'total']) {
+              summary += `| ${level} | ${v[level]} |\n`;
+            }
+          } catch (error) {
+            summary += 'Audit report unavailable. Check workflow logs.\n';
+          }
+
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          EOF
+
+      - name: Upload security report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-security-report
+          path: audit-report.json
+          retention-days: 30
